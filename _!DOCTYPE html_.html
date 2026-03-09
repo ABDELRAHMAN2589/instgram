@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: #fafafa;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #262626;
+  }
+
+  .page-wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    max-width: 935px;
+    padding: 0 16px;
+  }
+
+  /* ── Phone mockup (left side, desktop only) ── */
+  .phone-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 581px;
+  }
+
+  .phone-bg {
+    width: 239px;
+    height: 481px;
+    background: #fff;
+    border: 2px solid #dbdbdb;
+    border-radius: 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+  }
+
+  .phone-notch {
+    width: 80px; height: 20px;
+    background: #262626;
+    border-radius: 0 0 14px 14px;
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  .phone-screen {
+    padding: 28px 12px 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .phone-story-row {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    overflow: hidden;
+  }
+
+  .phone-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-avatar::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #f0f0f0 0%, #d8d8d8 100%);
+  }
+
+  .phone-post {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #e0e0e0, #c8c8c8);
+    border-radius: 2px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phone-post::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  }
+
+  .phone-post-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+
+  .phone-post-sm {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #e8e8e8, #d0d0d0);
+    border-radius: 2px;
+  }
+
+  /* ── Right side: card + signup ── */
+  .right-col {
+    width: 350px;
+    flex-shrink: 0;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 2px;
+    padding: 40px 40px 24px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .logo {
+    font-family: 'Grand Hotel', cursive;
+    font-size: 56px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d, #f56040, #f77737, #fcaf45, #ffdc80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    padding-bottom: 4px;
+  }
+
+  .tagline {
+    text-align: center;
+    font-weight: 600;
+    color: #8e8e8e;
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .divider-or {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 16px 0;
+    color: #8e8e8e;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .divider-or::before,.divider-or::after {
+    content:''; flex:1; height:1px; background:#dbdbdb;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    background: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #262626;
+    outline: none;
+    margin-bottom: 6px;
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+
+  input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #a8a8a8;
+    background: #fff;
+  }
+
+  input::placeholder { color: #aaa; font-size: 12px; }
+
+  .password-wrap { position: relative; }
+  .password-wrap input { padding-right: 52px; }
+  .show-btn {
+    position: absolute; right: 10px; top: 50%;
+    transform: translateY(-55%);
+    background: none; border: none;
+    font-size: 13px; font-weight: 600;
+    color: #262626; cursor: pointer;
+    font-family: inherit;
+    padding: 2px 4px;
+  }
+
+  .btn-login {
+    width: 100%;
+    background: linear-gradient(45deg, #405de6, #833ab4, #c13584, #e1306c, #fd1d1d);
+    background-size: 200% 200%;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    transition: opacity 0.2s, transform 0.15s;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .btn-login:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-login:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  .forgot {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    color: #00376b;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+  .forgot:hover { text-decoration: underline; }
+
+  .btn-facebook {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #385185;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .btn-facebook:hover { background: rgba(56,81,133,0.06); }
+
+  .fb-icon {
+    width: 18px; height: 18px;
+    background: #385185;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    font-family: serif;
+    flex-shrink: 0;
+  }
+
+  /* Sign up box */
+  .signup-card {
+    background: #fff;
+    border: 1px solid #dbdbdb;
+    border-radius: 2px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #262626;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  .signup-card a {
+    color: #0095f6;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .signup-card a:hover { text-decoration: underline; }
+
+  /* App download */
+  .app-download {
+    text-align: center;
+    color: #262626;
+    font-size: 14px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .app-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .badge {
+    border: 1px solid #262626;
+    border-radius: 6px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #262626;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .badge:hover { background: #f0f0f0; }
+  .badge svg { width: 16px; height: 16px; }
+  .badge-sub { font-size: 9px; display: block; opacity: 0.7; }
+  .badge-main { font-size: 12px; font-weight: 700; display: block; }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #8e8e8e;
+    padding-bottom: 20px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  footer a { color: #8e8e8e; text-decoration: none; margin: 0 4px; }
+  footer a:hover { text-decoration: underline; }
+
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; margin-bottom: 8px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #262626; color: #fff;
+    padding: 12px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+    z-index: 999;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 768px) {
+    .phone-side { display: none; }
+    .page-wrap { justify-content: center; }
+    .right-col { width: 100%; max-width: 350px; }
+    .card { border: none; padding: 32px 24px; }
+    .signup-card { border-left: none; border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Phone mockup -->
+  <div class="phone-side">
+    <div class="phone-bg">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-story-row">
+          <div class="phone-avatar"></div>
+          <div class="phone-avatar"></div>
+          <div class="phone-avatar"></div>
+          <div class="phone-avatar"></div>
+        </div>
+        <div class="phone-post" style="background:linear-gradient(135deg,#e8d5c4,#c4a882)"></div>
+        <div class="phone-post-row">
+          <div class="phone-post-sm" style="background:linear-gradient(135deg,#c4d8e8,#92b4c8)"></div>
+          <div class="phone-post-sm" style="background:linear-gradient(135deg,#d4e8c4,#a0c890)"></div>
+          <div class="phone-post-sm" style="background:linear-gradient(135deg,#e8c4d4,#c890a8)"></div>
+          <div class="phone-post-sm" style="background:linear-gradient(135deg,#e8e4c4,#c8c090)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column -->
+  <div class="right-col">
+
+    <div class="card">
+      <div class="logo">Instagram</div>
+      <p class="tagline">Sign up to see photos and videos<br>from your friends.</p>
+
+      <button class="btn-facebook">
+        <div class="fb-icon">f</div>
+        Log in with Facebook
+      </button>
+
+      <div class="divider-or">OR</div>
+
+      <input type="text" id="username" placeholder="Phone number, username, or email" autocomplete="username">
+
+      <div class="password-wrap">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button class="show-btn" onclick="togglePass()" id="showBtn">Show</button>
+      </div>
+
+      <button class="btn-login" onclick="handleLogin()" id="loginBtn">Log in</button>
+
+      <a href="#" class="forgot">Forgot password?</a>
+    </div>
+
+    <div class="signup-card">
+      Don't have an account? <a href="#">Sign up</a>
+    </div>
+
+    <div class="app-download">
+      Get the app.
+      <div class="app-badges">
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <div>
+            <span class="badge-sub">Download on the</span>
+            <span class="badge-main">App Store</span>
+          </div>
+        </div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.22.97.14l.1-.06 10.59-6.12-2.29-2.29-9.37 8.33zm14.26-9.29L14.47 11.5l3.35-3.35c.95.55 6.32 3.64 6.32 3.64.9.52.9 1.37 0 1.88-.24.14-5.7 3.3-6.7 3.8zM2.23 1.11c-.14.2-.22.46-.22.78v20.22c0 .32.08.58.22.78l.09.08 11.33-11.33v-.27L2.32 1.03l-.09.08z"/></svg>
+          <div>
+            <span class="badge-sub">Get it on</span>
+            <span class="badge-main">Google Play</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#">Meta</a> <a href="#">About</a> <a href="#">Blog</a> <a href="#">Jobs</a>
+        <a href="#">Help</a> <a href="#">API</a> <a href="#">Privacy</a>
+        <a href="#">Terms</a> <a href="#">Locations</a> <a href="#">Instagram Lite</a>
+      </div>
+      <div>English &nbsp;·&nbsp; © 2025 Instagram from Meta</div>
+    </footer>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function togglePass() {
+    const inp = document.getElementById('password');
+    const btn = document.getElementById('showBtn');
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = 'Hide'; }
+    else { inp.type = 'password'; btn.textContent = 'Show'; }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function handleLogin() {
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value;
+    const btn = document.getElementById('loginBtn');
+    if (!u || !p) { showToast('Please fill in your username and password.'); return; }
+    btn.disabled = true;
+    btn.textContent = 'Logging in...';
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Log in';
+      showToast('✓ Logged in successfully!');
+    }, 1600);
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+
+  // Auto-enable login button based on input
+  ['username','password'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      document.getElementById('loginBtn').disabled = !(u && p);
+    });
+  });
+  document.getElementById('loginBtn').disabled = true;
+</script>
+</body>
+</html>
